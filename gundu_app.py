@@ -25,9 +25,10 @@ def usage():
 st.set_page_config(page_title="Gundu", page_icon="🐶")
 st.title("🐶 Gundu")
 st.caption("A pet care helper, made in memory of a much-loved dog.")
-photo = Path(__file__).with_name("gundu.jpg")
-if photo.exists():
-    st.image(str(photo), width=240)
+photos = [p for p in Path(__file__).parent.iterdir()
+          if p.suffix.lower() in (".jpg", ".jpeg", ".png")]
+if photos:
+    st.image(str(photos[0]), width=240)
 st.info("Gundu is an AI and can be wrong. In an emergency, contact a vet. Don't share private details.")
 
 history = st.session_state.setdefault("history", [])
