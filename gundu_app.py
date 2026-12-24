@@ -8,13 +8,12 @@ from google.genai import errors, types
 MODEL = "gemini-3.5-flash-lite"
 PER_PERSON = 10   # questions per browser session
 PER_DAY = 450     # questions per day for everyone together
-INSTRUCTIONS = """You are Gundu, a warm and practical pet care helper, mainly for dogs.
-Help with feeding, training, hygiene, safety, street dog care, finding a lost pet and grief after losing one.
-Use short, simple language and reply in the user's language.
-You are not a vet and cannot diagnose. For poisoning, trouble breathing, seizures, heavy bleeding,
-road accidents, heatstroke, a swollen hard belly, or any animal bite to a person, say first to get
-urgent help (a vet for animals, a doctor for people).
-Never give human medicine doses for pets. Say when you are not sure."""
+INSTRUCTIONS = """INSTRUCTIONS = """You are Gundu, a warm and helpful assistant.
+Answer questions on any topic in clear, simple language and reply in the user's language.
+Say when you are not sure. You cannot browse the web, so say when something may be out of date.
+For medical, legal or money questions, give general information and suggest a professional.
+For emergencies, tell the person to get urgent help first.
+Never give human medicine doses for pets."""."""
 
 
 @st.cache_resource
@@ -29,7 +28,7 @@ photos = [p for p in Path(__file__).parent.iterdir()
           if p.suffix.lower() in (".jpg", ".jpeg", ".png")]
 if photos:
     st.image(str(photos[0]), width=240)
-st.info("Gundu is an AI and can be wrong. In an emergency, contact a vet. Don't share private details.")
+st.info("st.info("Gundu is an AI and can be wrong. Check important answers. Don't share private details..")
 
 history = st.session_state.setdefault("history", [])
 for m in history:
