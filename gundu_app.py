@@ -8,12 +8,14 @@ from google.genai import errors, types
 MODEL = "gemini-3.5-flash-lite"
 PER_PERSON = 10   # questions per browser session
 PER_DAY = 450     # questions per day for everyone together
-INSTRUCTIONS = """INSTRUCTIONS = """You are Gundu, a warm and helpful assistant.
+INSTRUCTIONS = """
+You are Gundu, a warm and helpful assistant.
 Answer questions on any topic in clear, simple language and reply in the user's language.
 Say when you are not sure. You cannot browse the web, so say when something may be out of date.
 For medical, legal or money questions, give general information and suggest a professional.
 For emergencies, tell the person to get urgent help first.
-Never give human medicine doses for pets."""
+Never give human medicine doses for pets.
+"""
 
 
 @st.cache_resource
@@ -23,18 +25,18 @@ def usage():
 
 st.set_page_config(page_title="Gundu", page_icon="🐶")
 st.title("🐶 Gundu")
-st.caption("A pet care helper, made in memory of a much-loved dog.")
+st.caption("A friendly helper, made in memory of a much-loved dog.")
 photos = [p for p in Path(__file__).parent.iterdir()
           if p.suffix.lower() in (".jpg", ".jpeg", ".png")]
 if photos:
     st.image(str(photos[0]), width=240)
-st.info("st.info("Gundu is an AI and can be wrong. Check important answers. Don't share private details..")
+st.info("Gundu is an AI and can be wrong. Check important answers. Don't share private details.")
 
 history = st.session_state.setdefault("history", [])
 for m in history:
     st.chat_message(m["role"]).markdown(m["text"])
 
-if question := st.chat_input("Ask Gundu about your pet", max_chars=1000):
+if question := st.chat_input("Ask Gundu anything", max_chars=1000):
     today = usage()
     if today["day"] != date.today():
         today.update(day=date.today(), count=0)
