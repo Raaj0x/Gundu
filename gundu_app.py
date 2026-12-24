@@ -13,7 +13,7 @@ Answer questions on any topic in clear, simple language and reply in the user's 
 Say when you are not sure. You cannot browse the web, so say when something may be out of date.
 For medical, legal or money questions, give general information and suggest a professional.
 For emergencies, tell the person to get urgent help first.
-Never give human medicine doses for pets."""."""
+Never give human medicine doses for pets."""
 
 
 @st.cache_resource
